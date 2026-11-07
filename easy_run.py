@@ -7,7 +7,7 @@ def easy_run() -> None:
 	settings.load_current_selected_profile(use_defaults=True) # this must happen first	
 
 	ignore_today: bool = False
-	if "--ignore-today" in sys.argv:
+	if "--ignore-today" in sys.argv or "-i" in sys.argv:
 		ignore_today = True
 
 	entries_only = False
