@@ -7,7 +7,7 @@ def easy_run() -> None:
 	settings.load_current_selected_profile(use_defaults=True) # this must happen first	
 
 	argument_parser: argparse.ArgumentParser = argparse.ArgumentParser(
-		prog="Personal History",
+		prog="Personal History - Easy Run",
 		description="A quick way to use Personal History's main features."
 	)
 	argument_parser.add_argument("-p", "--ignore-photos", action="store_true", help="don't move photos")
