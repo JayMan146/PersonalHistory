@@ -1,7 +1,7 @@
 import datetime
 import journal_system
 import settings
-import sys
+import argparse
 
 def intialize_journals() -> None:
 	"""Creates a single entry for today."""
@@ -15,19 +15,27 @@ def intialize_journals() -> None:
 	# create journal entry for today
 	initalize_date = datetime.date.today()
 
+	argument_parser: argparse.ArgumentParser = argparse.ArgumentParser(
+		prog="Personal History - Initialize",
+		description="Creates the first entry for Personal History so it can be used."
+	)
+
 	# allow specification of date in command line
-	for command_line_argument, next_command_line_argument in zip(sys.argv, sys.argv[1:] + [""]):
-		if command_line_argument in ["-a", "--at"]:
-			try:
-				initalize_date = datetime.date.fromisoformat(next_command_line_argument)
-			except Exception:
-				journal_system.output_to_console_by_level([
-					settings.ConsoleOutput(
-						[settings.ConsoleOutputLevels.MINIMUM, settings.ConsoleOutputLevels.MEDIUM, settings.ConsoleOutputLevels.MAXIMUM], 
-						f"Invalid date format."
-					)
-				])
-        
+	argument_parser.add_argument("-d", "--first-entry-date", action="store", help="Initializes the first journal at the specified date, using ISO 8601 format (YYYY-MM-DD).")
+	command_line_arguments = argument_parser.parse_args()
+
+	if command_line_arguments.first_entry_date:
+		try:
+			initalize_date = datetime.date.fromisoformat(command_line_arguments.first_entry_date)
+		except Exception:
+			journal_system.output_to_console_by_level([
+				settings.ConsoleOutput(
+					[settings.ConsoleOutputLevels.MINIMUM, settings.ConsoleOutputLevels.MEDIUM, settings.ConsoleOutputLevels.MAXIMUM], 
+					f"Date not recognized. Make sure it is in ISO 8601 format (YYYY-MM-DD)."
+				)
+			])
+			return
+
 	entry = journal_system.generate_entry(initalize_date, settings.USER_SETTINGS["format"]["header_suffix"], True)
 	journal_system.write_entry(entry, initalize_date)
 	
