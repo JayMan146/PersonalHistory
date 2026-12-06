@@ -3,8 +3,8 @@ import dataclasses
 import datetime
 import calendar
 import os
-import PersonalHistory.src.journal_system as journal_system
-import PersonalHistory.src.settings as settings
+import journal_system
+import settings
 
 USER_SETTINGS: dict
 
