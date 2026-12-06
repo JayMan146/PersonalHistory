@@ -1,6 +1,6 @@
-# only track default settings
+# Default Settings Only
 settings/*.json
 settings/!default.json
 
-# don't track compiled code
+# Compiled
 __pycache__
