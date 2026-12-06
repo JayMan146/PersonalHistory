@@ -1,10 +1,6 @@
-# Temporary, non-application code
-automation_station.py
-
 # only track default settings
-*.json
-!default.json
+settings/*.json
+settings/!default.json
 
-# self-explanatory
+# don't track compiled code
 __pycache__
-.venv
