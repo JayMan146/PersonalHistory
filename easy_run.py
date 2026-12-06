@@ -10,9 +10,9 @@ def easy_run() -> None:
 		prog="Personal History",
 		description="A quick way to use Personal History's main features."
 	)
-	argument_parser.add_argument("-t", "--ignore_today", action="store_true")
-	argument_parser.add_argument("-p", "--ignore-photos", action="store_true")
-	argument_parser.add_argument("-e", "--ignore-entries", action="store_true")
+	argument_parser.add_argument("-p", "--ignore-photos", action="store_true", help="don't move photos")
+	argument_parser.add_argument("-e", "--ignore-entries", action="store_true", help="don't write entries")
+	argument_parser.add_argument("-t", "--ignore_today", action="store_true", help="don't write today's entry")
 	command_line_arguments = argument_parser.parse_args()
 
 	# move photos first (so they can be placed in the entries)
