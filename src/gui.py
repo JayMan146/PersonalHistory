@@ -1,6 +1,6 @@
 import tkinter as tk
-import journal_system
-import settings
+import PersonalHistory.src.journal_system as journal_system
+import PersonalHistory.src.settings as settings
 
 primary_window: tk.Tk = tk.Tk()
 

@@ -7,7 +7,7 @@ import typing
 from PIL import Image
 from pillow_heif import register_heif_opener
 
-import settings
+import PersonalHistory.src.settings as settings
 
 JOURNAL_ROOT: str = os.getcwd().rsplit("/", 1)[0] # gets the cwd, current working directory, and discards the last directory (giving the root)
 MONTHS: list[str] = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]

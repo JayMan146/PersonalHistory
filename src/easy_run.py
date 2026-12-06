@@ -1,5 +1,5 @@
-import journal_system
-import settings
+import PersonalHistory.src.journal_system as journal_system
+import PersonalHistory.src.settings as settings
 import traceback
 import argparse
 

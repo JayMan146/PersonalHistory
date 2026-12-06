@@ -6,7 +6,7 @@ import os
 import glob
 from typing import Any
 
-import journal_system
+import PersonalHistory.src.journal_system as journal_system
 
 class ConsoleOutputLevels(enum.IntEnum):
 	NONE = 0
