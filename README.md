@@ -10,7 +10,7 @@ Personal History is a some-in-one solution for digital journaling. It can handle
     * On Linux, you can also use the commands `sudo apt update`, `sudo apt upgrade`, and then `sudo apt install python3` and `sudo apt install python3-pip` to get it.
 1. Once again, if you're running the code directly, you'll need to install the requirements. To do this, run `pip install -r REQUIREMENTS.txt`, with whichever instance of pip you'll be using. 
     * If you get a long paragraph starting with `error: externally-managed-environment`, then take a look at the [section below](#python-venv). 
-1. Finally, you'll want to run the [initialize.py](./initialize.py) script to set up the journals. 
+1. Finally, you'll want to run the [initialize.py](./src/initialize.py) script to set up the journals. 
     * If you're running this in a command line, you can use "-a" or "--at" and specify a date in [ISO 8601](https://www.iso8601.com/) format (eg. 2026-10-20 for October 20th, 2026) to specify a date to initalize at. 
 1. You're good to go! Read the the [Usage](#usage) section below on how to use it.
 
@@ -25,7 +25,7 @@ So, if you get the `externally-managed-environment` error, you'll need a Python 
 
 ## Usage
 
-The easiest way to use this is to run the script [easy_run.py](./easy_run.py). This will transfer any specified photos (if enabled) and puts in any entries that are needed. Currently, the format of these photos is `<day> <index> <month> <year>.<extension>`. Day is the day of the month, index is the number of the photo for that day, between `00` and `99`. Month is the month of the photo, written out. Year and extension are self-explanatory. Both day and index require leading zeros (for example, `05`, not `5`). Here is an example of a photo name: `12 02 january 2026` Finally, the program will place the specified outline of any journals that don't exist in the past 100 days (planned to be changed at some point, see [TODO](./TODO.md)).
+The easiest way to use this is to run the script [easy_run.py](./src/easy_run.py). This will transfer any specified photos (if enabled) and puts in any entries that are needed. Currently, the format of these photos is `<day> <index> <month> <year>.<extension>`. Day is the day of the month, index is the number of the photo for that day, between `00` and `99`. Month is the month of the photo, written out. Year and extension are self-explanatory. Both day and index require leading zeros (for example, `05`, not `5`). Here is an example of a photo name: `12 02 january 2026` Finally, the program will place the specified outline of any journals that don't exist in the past 100 days (planned to be changed at some point, see [TODO](./TODO.md)).
 
 You can specify some options using the command line with this file: 
 
@@ -35,13 +35,13 @@ You can specify some options using the command line with this file:
 * If you run it with "--photos-only" (shorthand: "-p"), it will only move photos and not write entries.
     * This can't be used with the other "only" option.
 
-Alternatively, once I actually make it functional, use [gui.py](./gui.py) to use an interface to handle your journals. See [TODO](./TODO.md)
+Alternatively, once I actually make it functional, use [gui.py](./src/gui.py) to use an interface to handle your journals. See [TODO](./TODO.md)
 
 You can write anywhere in the journals, just don't mess with the dates in the headers of the journals (e.g. `## Wednesday 04 March 2026`)
 
 ## Integration Between Personal History and Your Journals
 
-Since this is an open-source software, it is meant to be very unrestricted. The journals are just plain text files, so you can stop or start using this system whenever you want. It tracks no information, and is entirely local. It's only interaction with what you have written is skipping over it to find certain entries, just based on the headers. That last line will no longer be true once I get the [Statistics](./statistics.py) up and running, but it will still be entirely local with no data going to anyone.
+Since this is an open-source software, it is meant to be very unrestricted. The journals are just plain text files, so you can stop or start using this system whenever you want. It tracks no information, and is entirely local. It's only interaction with what you have written is skipping over it to find certain entries, just based on the headers. That last line will no longer be true once I get the [Statistics](./src/statistics.py) up and running, but it will still be entirely local with no data going to anyone.
 
 ## File System
 
