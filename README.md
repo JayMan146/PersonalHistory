@@ -11,7 +11,7 @@ Personal History is a some-in-one solution for digital journaling. It can handle
 1. Once again, if you're running the code directly, you'll need to install the requirements. To do this, run `pip install -r REQUIREMENTS.txt`, with whichever instance of pip you'll be using. 
     * If you get a long paragraph starting with `error: externally-managed-environment`, then take a look at the [section below](#python-venv). 
 1. Finally, you'll want to run the [initialize.py](./src/initialize.py) script to set up the journals. 
-    * If you're running this in a command line, you can use "-a" or "--at" and specify a date in [ISO 8601](https://www.iso8601.com/) format (eg. 2026-10-20 for October 20th, 2026) to specify a date to initalize at. 
+    * If you're running this in a command line, you can use "-d" or "--first-entry-date" and specify a date in [ISO 8601](https://www.iso8601.com/) format (YYYY-MM-DD) to specify a date to initalize at. 
 1. You're good to go! Read the the [Usage](#usage) section below on how to use it.
 
 ### Python VENV
@@ -29,11 +29,9 @@ The easiest way to use this is to run the script [easy_run.py](./src/easy_run.py
 
 You can specify some options using the command line with this file: 
 
-* If you run it with "--ignore-today" it will not generate a journal entry for today.
-* If you run it with "--entries-only" (shorthand: "-e"), it will only write entries and not move photos.
-    * This can't be used with the other "only" option.
-* If you run it with "--photos-only" (shorthand: "-p"), it will only move photos and not write entries.
-    * This can't be used with the other "only" option.
+* If you run it with "--ignore-photos" (shorthand: "-p"), it will not move photos.
+* If you run it with "--ignore-entries" (shorthand: "-e"), it will not write entries.
+* If you run it with "--ignore-today" (shorthand: "-t") it will not generate a journal entry for today.
 
 Alternatively, once I actually make it functional, use [gui.py](./src/gui.py) to use an interface to handle your journals. See [TODO](./TODO.md)
 
