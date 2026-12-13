@@ -22,11 +22,11 @@ class TestHelperFunctions(unittest.TestCase):
 
 	def test_convert_date_to_journal_path(self):
 		self.assertEqual(journal_system.convert_date_to_journal_path(datetime.date(2003, 8, 30)), \
-			(f"{journal_system.JOURNAL_ROOT}/2003", f"{journal_system.JOURNAL_ROOT}/2003/08 august 2003.md"))
+			(f"{journal_system.JOURNALS_DIRECTORY}/2003", f"{journal_system.JOURNALS_DIRECTORY}/2003/08 august 2003.md"))
 		self.assertEqual(journal_system.convert_date_to_journal_path(datetime.date(2025, 2, 3)), \
-			(f"{journal_system.JOURNAL_ROOT}/2025", f"{journal_system.JOURNAL_ROOT}/2025/02 february 2025.md"))
+			(f"{journal_system.JOURNALS_DIRECTORY}/2025", f"{journal_system.JOURNALS_DIRECTORY}/2025/02 february 2025.md"))
 		self.assertEqual(journal_system.convert_date_to_journal_path(datetime.date(2029, 3, 18)), \
-			(f"{journal_system.JOURNAL_ROOT}/2029", f"{journal_system.JOURNAL_ROOT}/2029/03 march 2029.md"))
+			(f"{journal_system.JOURNALS_DIRECTORY}/2029", f"{journal_system.JOURNALS_DIRECTORY}/2029/03 march 2029.md"))
 		
 	def test_get_photo_name_pieces(self):
 		self.assertEqual(journal_system.get_photo_name_pieces("30 02 august 2003"), (30, 2, "august", 2003))

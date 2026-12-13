@@ -9,7 +9,21 @@ from pillow_heif import register_heif_opener
 
 import settings
 
-JOURNAL_ROOT: str = os.getcwd().rsplit("/", 1)[0] # gets the cwd, current working directory, and discards the last directory (giving the root)
+JOURNALS_DIRECTORY: str
+PERSONAL_HISTORY_DIRECTORY: str
+
+def set_directory_roots() -> None:
+	"""Finds values for and sets `JOURNAL_ROOT` and `PERSONAL_HISTORY_ROOT`"""
+	global JOURNALS_DIRECTORY, PERSONAL_HISTORY_DIRECTORY
+
+	personal_history_directory_index: int = __file__.find("PersonalHistory") - 1
+	if personal_history_directory_index == -1:
+		raise ValueError("Directory `PersonalHistory` not found. Make sure the directory with all of Personal History's files in it is named `PersonalHistory`.")
+	JOURNALS_DIRECTORY = __file__[:personal_history_directory_index]
+	PERSONAL_HISTORY_DIRECTORY = JOURNALS_DIRECTORY + "/PersonalHistory"
+
+set_directory_roots()
+
 MONTHS: list[str] = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 ALLOWED_HEADER_CHARACTERS = list("0123456789qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM-")
 
@@ -61,7 +75,7 @@ def convert_to_long_date(short_date: datetime.date) -> str:
 def convert_date_to_journal_path(journal_date: datetime.date) -> tuple[str, str]:
 	"""Converts `journal_date` into the file path for the appropriate journal, returning a tuple with the year folder and the markdown file path."""
 	numbered_month: str = convert_to_month(journal_date.month)[1]
-	year_folder: str = f"{JOURNAL_ROOT}/{journal_date.year}"
+	year_folder: str = f"{JOURNALS_DIRECTORY}/{journal_date.year}"
 	markdown_file_path: str = f"{year_folder}/{numbered_month} {journal_date.year}.md"
 	return (year_folder, markdown_file_path)
 
@@ -80,7 +94,7 @@ def get_entry_markdown_path(entry_date: datetime.date) -> str | None:
 			continue
 		header: str = convert_to_header_link(line)
 		path_with_header: str = f"{journal_markdown_file_path}{header}" # adds the header to the file path (as it is in .md format)
-		fixed_path = path_with_header.replace(JOURNAL_ROOT, "..").replace(" ", "%20") # make it a local path and with %20 instead of spaces
+		fixed_path = path_with_header.replace(JOURNALS_DIRECTORY, "..").replace(" ", "%20") # make it a local path and with %20 instead of spaces
 		return fixed_path
 	return None # technically, it will do this since it won't return anything if it doesn't find it, but i prefer explicit None returns (sometimes).
 
@@ -106,7 +120,7 @@ def get_photo_paths_by_date(photo_date: datetime.date) -> list[str]:
 	for photo_number in range(0, 100):
 		photo_number_string: str = add_leading_zero(photo_number)
 		photo_path_with_photo_number: str = entry_photo_path.replace("<photo_number>", photo_number_string)
-		full_path: str = photo_path_with_photo_number.replace("./", f"{JOURNAL_ROOT}/{photo_date.year}/")
+		full_path: str = photo_path_with_photo_number.replace("./", f"{JOURNALS_DIRECTORY}/{photo_date.year}/")
 		file_path: list = glob.glob(f"{full_path}.*")
 		if not file_path: # doesn't exist
 			continue
@@ -257,7 +271,7 @@ def get_photo_directory(photo_name: str) -> str | None:
 	_, _, month, year = photo_name_pieces
 	month_number_with_zero = add_leading_zero(MONTHS.index(month) + 1)
 	photo_folder_name: str = f"{month_number_with_zero} {month} {year}"
-	new_photo_folder_path: str = f"{JOURNAL_ROOT}/{year}/photos/{photo_folder_name}/"
+	new_photo_folder_path: str = f"{JOURNALS_DIRECTORY}/{year}/photos/{photo_folder_name}/"
 
 	if not os.path.exists(new_photo_folder_path): # create the photo folder if it doesn't exist
 		if not settings.USER_SETTINGS["permissions"]["enable_new_directory_and_file_creation"]:
@@ -470,7 +484,7 @@ def write_entry(entry: str, entry_date: datetime.date, any_entries_written: bool
 		output_to_console_by_level([
 			settings.ConsoleOutput([settings.ConsoleOutputLevels.MINIMUM, settings.ConsoleOutputLevels.MEDIUM], "Writing journal entries."),
 			settings.ConsoleOutput([settings.ConsoleOutputLevels.MAXIMUM], "Journal Text Written to File(s):\n")
-        ])
+		])
 		any_entries_written = True
 
 	output_to_console_by_level([settings.ConsoleOutput([settings.ConsoleOutputLevels.MAXIMUM], entry, {"end": ""})]) # show what was written to file
@@ -535,4 +549,3 @@ def create_all_recent_missing_entries(ignore_today: bool=False) -> None:
 
 	if not any_entries_written:
 		output_to_console_by_level([settings.ConsoleOutput([settings.ConsoleOutputLevels.MAXIMUM], "No text was written to any files.")])
-		

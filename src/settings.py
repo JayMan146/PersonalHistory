@@ -51,7 +51,7 @@ def load_profile(profile: str, should_determine_console_output_level: bool=True)
 		profile = "default"
 		performed_profile_overwrite_failsafe = True
 
-	with open("settings/" + profile + ".json", "r", encoding="UTF-8") as settings_file:
+	with open(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/" + profile + ".json", "r", encoding="UTF-8") as settings_file:
 		USER_SETTINGS = json.load(settings_file)
 
 	console_output_level_setting: str | int | None = USER_SETTINGS.get("console_output_level")
@@ -74,19 +74,19 @@ def output_bad_profile() -> None:
 
 def create_default_selected_profile_txt() -> None:
 	# don't create if it exists
-	if os.path.exists("./settings/selected_profile.txt"): return
+	if os.path.exists(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/selected_profile.txt"): return
 
-	with open("./settings/selected_profile.txt", "x", encoding="UTF-8") as selected_profile_file:
+	with open(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/selected_profile.txt", "x", encoding="UTF-8") as selected_profile_file:
 		selected_profile_file.write("default")
 
 def get_selected_profile() -> str:
 	global is_first_time_run
 	"""Gets the currently selected profile in `selected_profile.txt`"""
 	
-	if not os.path.exists("./settings/selected_profile.txt"):
+	if not os.path.exists(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/selected_profile.txt"):
 		create_default_selected_profile_txt()
 	
-	with open("./settings/selected_profile.txt", "r", encoding="UTF-8") as selected_profile_file:
+	with open(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/selected_profile.txt", "r", encoding="UTF-8") as selected_profile_file:
 		profile: str = selected_profile_file.readline().strip()
 
 	if profile not in get_all_profiles():
@@ -106,7 +106,7 @@ def load_current_selected_profile(use_defaults: bool=True) -> dict:
 	return USER_SETTINGS
 
 def get_all_profiles() -> list[str]:
-	profile_paths: list[str] = glob.glob("./settings/*.json")
+	profile_paths: list[str] = glob.glob(journal_system.PERSONAL_HISTORY_DIRECTORY + "/settings/*.json")
 	profiles: list[str] = []
 	for profile_path in profile_paths:
 		file: str = profile_path.split("/")[-1]
